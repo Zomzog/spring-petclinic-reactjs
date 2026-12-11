@@ -1,5 +1,7 @@
 package org.springframework.samples.petclinic.security;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,10 +21,11 @@ public class DisableSecurityConfig {
         // @formatter:off
         http
             .authorizeHttpRequests((authz) -> authz
-               .anyRequest().permitAll()
+                    .anyRequest().permitAll()
             )
-            .csrf()
-                .disable();
+            .cors(withDefaults())
+            .csrf(csrf -> csrf
+                .disable());
         // @formatter:on
         return http.build();
     }

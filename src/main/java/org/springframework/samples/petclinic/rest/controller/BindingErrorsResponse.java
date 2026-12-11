@@ -18,14 +18,13 @@ package org.springframework.samples.petclinic.rest.controller;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import tools.jackson.databind.json.JsonMapper;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
-
+import tools.jackson.core.JacksonException;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * @author Vitaliy Fedoriv
@@ -80,12 +79,13 @@ public class BindingErrorsResponse {
 	}
 
 	public String toJSON() {
-		ObjectMapper mapper = new ObjectMapper();
-		mapper.setVisibility(PropertyAccessor.FIELD, Visibility.ANY);
+		ObjectMapper mapper = JsonMapper.builder()
+            .changeDefaultVisibility(vc -> vc.withVisibility(PropertyAccessor.FIELD, Visibility.ANY))
+            .build();
 		String errorsAsJSON = "";
 		try {
 			errorsAsJSON = mapper.writeValueAsString(bindingErrors);
-		} catch (JsonProcessingException e) {
+		} catch (JacksonException e) {
 			e.printStackTrace();
 		}
 		return errorsAsJSON;
