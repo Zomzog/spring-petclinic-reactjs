@@ -32,6 +32,7 @@ public class BasicAuthenticationConfig  {
                     .anyRequest().authenticated()
             )
             .httpBasic(withDefaults())
+            .cors(withDefaults())
             .csrf(csrf -> csrf
                 .disable());
         // @formatter:on
