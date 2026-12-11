@@ -19,10 +19,10 @@ public class DisableSecurityConfig {
         // @formatter:off
         http
             .authorizeHttpRequests((authz) -> authz
-               .anyRequest().permitAll()
+                    .anyRequest().permitAll()
             )
-            .csrf()
-                .disable();
+            .csrf(csrf -> csrf
+                .disable());
         // @formatter:on
         return http.build();
     }
